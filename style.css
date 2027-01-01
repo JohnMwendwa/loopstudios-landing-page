@@ -119,20 +119,38 @@ header .nav__links--mobile li a {
 }
 
 header nav ul li a {
+  position: relative;
+  display: inline-block;
   text-decoration: none;
   color: var(--white);
   font-size: 0.8375rem;
   text-transform: uppercase;
   letter-spacing: 1.5px;
   font-weight: 300;
-  border-bottom: 1px solid transparent;
   padding-bottom: 0.25rem;
-  transition: all 0.3s ease;
-  border-width: 80%;
 }
 
-header nav ul li a:hover {
-  border-bottom: 1px solid var(--white);
+header nav ul li a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 250ms ease;
+}
+
+header nav ul li a:hover::after,
+header nav ul li a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header nav ul li a::after {
+    transition: none;
+  }
 }
 
 header .btn__menu {
